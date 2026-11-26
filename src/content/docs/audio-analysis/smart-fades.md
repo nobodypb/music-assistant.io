@@ -48,6 +48,12 @@ Analysis runs in the background while a track plays. The first time a track is p
 
 Once a track has been analysed, the result is reused on every subsequent play — so the more a library is played, the more transitions become smart over time.
 
+### Using analysis prepared elsewhere
+
+An audio analysis provider can supply beat grids and loudness measurements it already has for the exact version of a track that Music Assistant is playing. When volume leveling is enabled, Music Assistant uses the loudness measurement to choose how to level the track. It checks the beat grids again just before the transition, so analysis that finishes during playback can still be used.
+
+If an external provider has no usable beat grid, Music Assistant can use analysis from the built-in Smart Fades provider. When no suitable grid is available, it uses the standard crossfade. A provider that supplies all the required measurements can let Music Assistant skip repeat analysis during playback.
+
 ## Performance notes
 
 Smart Fades runs machine learning on the audio and is more CPU and memory intensive than the rest of Music Assistant. Thus, in order to preserve the user experience, the following are hard requirements:
